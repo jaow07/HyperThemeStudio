@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HyperThemeStudio" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#FF4D5E</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#FF7A85</item>
+        <item name="android:statusBarColor">#121216</item>
+        <item name="android:navigationBarColor">#121216</item>
+        <item name="android:windowBackground">#121216</item>
+    </style>
+</resources>
