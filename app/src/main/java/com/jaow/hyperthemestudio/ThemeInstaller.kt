@@ -277,7 +277,14 @@ object ThemeInstaller {
             "builtInPreviews" to prevMap,
             "thumbnails" to emptyList<Any>(),
             "previews" to emptyList<Any>(),
-            "parentResources" to emptyList<Any>(),
+            "parentResources" to listOf(
+                linkedMapOf<String, Any?>(
+                    "localId" to mainId,
+                    "resourceCode" to "theme",
+                    "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
+                    "metaPath" to null, "contentPath" to null
+                )
+            ),
             "subResources" to applySubResources,
             "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
             "metaPath" to null, "contentPath" to null, "rightsPath" to null
