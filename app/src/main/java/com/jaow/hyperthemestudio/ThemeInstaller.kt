@@ -234,16 +234,8 @@ object ThemeInstaller {
             )
         }
 
-        // Link main <-> apply
-        mainSubResources.add(
-            mapOf(
-                "localId" to applyId,
-                "resourceCode" to "theme",
-                "extraMeta" to emptyMap<String, Any>(),
-                "metaPath" to null, "contentPath" to null
-            )
-        )
-
+        // Link: mainTheme's parentResources[0] -> applyId so ThemeManager's e.R() / e.S()
+        // falls back to (Apply me)'s valid Xiaomi-signed .mra during DrmService check!
         val applyThemeMrm = mapOf(
             "localId" to applyId,
             "onlineId" to null, "assemblyId" to null, "productId" to null,
@@ -254,19 +246,12 @@ object ThemeInstaller {
             "authors" to localizedMap("HyperThemeStudio"),
             "designers" to localizedMap("HyperThemeStudio"),
             "titles" to localizedMap(applyTitle),
-            "descriptions" to localizedMap("Custom Icons Pack"),
+            "descriptions" to localizedMap("Helper theme"),
             "builtInThumbnails" to prevMap,
             "builtInPreviews" to prevMap,
             "thumbnails" to emptyList<Any>(),
             "previews" to emptyList<Any>(),
-            "parentResources" to listOf(
-                mapOf(
-                    "localId" to mainId,
-                    "resourceCode" to "theme",
-                    "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
-                    "metaPath" to null, "contentPath" to null
-                )
-            ),
+            "parentResources" to emptyList<Any>(),
             "subResources" to applySubResources,
             "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
             "metaPath" to null, "contentPath" to null, "rightsPath" to null
@@ -287,7 +272,14 @@ object ThemeInstaller {
             "builtInPreviews" to prevMap,
             "thumbnails" to emptyList<Any>(),
             "previews" to emptyList<Any>(),
-            "parentResources" to emptyList<Any>(),
+            "parentResources" to listOf(
+                mapOf(
+                    "localId" to applyId,
+                    "resourceCode" to "theme",
+                    "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
+                    "metaPath" to null, "contentPath" to null
+                )
+            ),
             "subResources" to mainSubResources,
             "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
             "metaPath" to null, "contentPath" to null, "rightsPath" to null
