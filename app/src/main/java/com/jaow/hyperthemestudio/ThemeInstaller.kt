@@ -328,6 +328,6 @@ object ThemeInstaller {
         if (code != 0) {
             error("Erro Shizuku (code $code): $out")
         }
-        onLog("Instalado! No app Temas, aplique '$applyTitle'!")
+        onLog("Instalado! No app Temas, aplique '$title' (o que NÃO tem '(Apply me)').")
     }
 }
