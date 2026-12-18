@@ -260,16 +260,8 @@ object ThemeInstaller {
             )
         }
 
-        // Exact MIUI Theme Editor link structure
-        mainSubResources.add(
-            linkedMapOf<String, Any?>(
-                "localId" to applyId,
-                "resourceCode" to "theme",
-                "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
-                "metaPath" to null, "contentPath" to null
-            )
-        )
-
+        // Link: mainTheme's parentResources[0] -> applyId so ThemeManager's e.R() / e.S()
+        // falls back to (Apply me)'s valid Xiaomi-signed .mra during DrmService check!
         val applyThemeMrm = linkedMapOf<String, Any?>(
             "localId" to applyId,
             "onlineId" to null, "assemblyId" to null, "productId" to null,
@@ -285,14 +277,7 @@ object ThemeInstaller {
             "builtInPreviews" to prevMap,
             "thumbnails" to emptyList<Any>(),
             "previews" to emptyList<Any>(),
-            "parentResources" to listOf(
-                linkedMapOf<String, Any?>(
-                    "localId" to mainId,
-                    "resourceCode" to "theme",
-                    "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
-                    "metaPath" to null, "contentPath" to null
-                )
-            ),
+            "parentResources" to emptyList<Any>(),
             "subResources" to applySubResources,
             "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
             "metaPath" to null, "contentPath" to null, "rightsPath" to null
@@ -313,7 +298,14 @@ object ThemeInstaller {
             "builtInPreviews" to prevMap,
             "thumbnails" to emptyList<Any>(),
             "previews" to emptyList<Any>(),
-            "parentResources" to emptyList<Any>(),
+            "parentResources" to listOf(
+                linkedMapOf<String, Any?>(
+                    "localId" to applyId,
+                    "resourceCode" to "theme",
+                    "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
+                    "metaPath" to null, "contentPath" to null
+                )
+            ),
             "subResources" to mainSubResources,
             "extraMeta" to mapOf("installedBy" to "com.jaow.hyperthemestudio"),
             "metaPath" to null, "contentPath" to null, "rightsPath" to null
