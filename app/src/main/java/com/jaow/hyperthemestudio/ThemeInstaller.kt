@@ -121,6 +121,19 @@ object ThemeInstaller {
         val title = themeTitle.ifBlank { "HyperIcons Custom" }
         val applyTitle = "(Apply me) $title"
 
+        var themePlatform = 18
+        var adapterVersion = 4
+        val descFile = File(unzipDir, "description.xml")
+        if (descFile.isFile) {
+            val descText = descFile.readText()
+            Regex("<(?:platform|uiVersion)>(\\d+)</(?:platform|uiVersion)>").find(descText)?.groupValues?.get(1)?.toIntOrNull()?.let {
+                if (it >= 15) themePlatform = it
+            }
+            Regex("<miuiAdapterVersion>(\\d+)(?:\\.\\d+)?</miuiAdapterVersion>").find(descText)?.groupValues?.get(1)?.toIntOrNull()?.let {
+                if (it >= 3) adapterVersion = it
+            }
+        }
+
         val mainSubResources = mutableListOf<Map<String, Any?>>()
         val componentHashes = mutableListOf<String>()
 
@@ -149,7 +162,7 @@ object ThemeInstaller {
                 "localId" to compId,
                 "onlineId" to null, "assemblyId" to null, "productId" to null,
                 "hash" to compHash,
-                "platform" to 15, "miuiAdapterVersion" to 3,
+                "platform" to themePlatform, "miuiAdapterVersion" to adapterVersion,
                 "size" to f.length(), "updatedTime" to nowMs,
                 "version" to "1.0",
                 "authors" to localizedMap("HyperThemeStudio"),
@@ -223,7 +236,7 @@ object ThemeInstaller {
                 "localId" to subId,
                 "onlineId" to null, "assemblyId" to null, "productId" to null,
                 "hash" to assetHash,
-                "platform" to 15, "miuiAdapterVersion" to 3,
+                "platform" to themePlatform, "miuiAdapterVersion" to adapterVersion,
                 "size" to assetSize, "updatedTime" to 0L,
                 "version" to "1.0",
                 "authors" to localizedMap("HyperThemeStudio"),
@@ -266,7 +279,7 @@ object ThemeInstaller {
             "localId" to applyId,
             "onlineId" to null, "assemblyId" to null, "productId" to null,
             "hash" to APPLIER_HASH,
-            "platform" to 15, "miuiAdapterVersion" to 3,
+            "platform" to themePlatform, "miuiAdapterVersion" to adapterVersion,
             "size" to mtzSize, "updatedTime" to 0L,
             "version" to "1.0",
             "authors" to localizedMap("HyperThemeStudio"),
@@ -294,7 +307,7 @@ object ThemeInstaller {
             "localId" to mainId,
             "onlineId" to null, "assemblyId" to null, "productId" to null,
             "hash" to mtzHash,
-            "platform" to 15, "miuiAdapterVersion" to 3,
+            "platform" to themePlatform, "miuiAdapterVersion" to adapterVersion,
             "size" to mtzSize, "updatedTime" to nowMs,
             "version" to "1.0",
             "authors" to localizedMap("HyperThemeStudio"),
